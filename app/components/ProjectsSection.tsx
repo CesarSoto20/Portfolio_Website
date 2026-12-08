@@ -9,7 +9,7 @@ interface Project {
 	title: string;
 	description: string;
 	image: string;
-	url: string;
+	url?: string;
 	github?: string;
 }
 
@@ -19,14 +19,14 @@ const projects: Project[] = [
 		title: 'FastAPI To-Do API',
 		description: 'A RESTful To-Do API built with FastAPI',
 		image: '/code.jpg',
-		url: 'https://github.com/CesarSoto20/fastAPI-To-Do',
+		github: 'https://github.com/CesarSoto20/fastAPI-To-Do',
 	},
 	{
 		id: 2,
 		title: 'Interactive World Map',
 		description: 'Explore global data through an interactive map interface.',
 		image: '/laptop.jpg',
-		url: 'https://github.com/CesarSoto20/World-Map',
+		github: 'https://github.com/CesarSoto20/World-Map',
 	},
 	{
 		id: 3,
@@ -75,14 +75,16 @@ export default function ProjectsSection() {
 							<h3 className="text-xl font-bold mb-2 text-white">{project.title}</h3>
 							<p className="text-slate-200 dark:text-slate-300 mb-4 line-clamp-2">{project.description}</p>
 							<div className="flex gap-4">
-								<Link
-									href={project.url}
-									target={project.url.startsWith('http') ? '_blank' : undefined}
-									rel={project.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-									className="text-sm px-4 py-2 bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-100 border border-cyan-300/30 rounded-full transition-all duration-300 backdrop-blur-sm"
-								>
-									View Project
-								</Link>
+								{project.url && (
+									<Link
+										href={project.url}
+										target={project.url.startsWith('http') ? '_blank' : undefined}
+										rel={project.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+										className="text-sm px-4 py-2 bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-100 border border-cyan-300/30 rounded-full transition-all duration-300 backdrop-blur-sm"
+									>
+										View Project
+									</Link>
+								)}
 								{project.github && (
 									<Link
 										href={project.github}
