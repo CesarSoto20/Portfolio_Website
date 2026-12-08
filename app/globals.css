@@ -1,3 +1,109 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+	--cube-side-r-default: linear-gradient(to left, rgba(125, 168, 214, 0.9), rgba(186, 211, 238, 0.96));
+	--cube-side-b-default: linear-gradient(to top, rgba(114, 158, 208, 0.88), rgba(186, 211, 238, 0.96));
+	--cube-side-r-cyan: linear-gradient(to left, rgba(6, 182, 212, 0.72), rgba(125, 211, 252, 0.96));
+	--cube-side-b-cyan: linear-gradient(to top, rgba(6, 182, 212, 0.62), rgba(125, 211, 252, 0.96));
+	--cube-side-r-sky: linear-gradient(to left, rgba(2, 132, 199, 0.72), rgba(147, 197, 253, 0.96));
+	--cube-side-b-sky: linear-gradient(to top, rgba(2, 132, 199, 0.62), rgba(147, 197, 253, 0.96));
+	--cube-side-r-blue: linear-gradient(to left, rgba(37, 99, 235, 0.72), rgba(147, 197, 253, 0.96));
+	--cube-side-b-blue: linear-gradient(to top, rgba(37, 99, 235, 0.62), rgba(147, 197, 253, 0.96));
+}
+
+.dark {
+	--cube-side-r-default: linear-gradient(to left, rgba(14, 48, 88, 0.78), rgba(4, 9, 20, 0.96));
+	--cube-side-b-default: linear-gradient(to top, rgba(12, 38, 72, 0.72), rgba(4, 8, 18, 0.96));
+	--cube-side-r-cyan: linear-gradient(to left, rgba(103, 232, 249, 0.45), rgba(7, 22, 42, 0.96));
+	--cube-side-b-cyan: linear-gradient(to top, rgba(103, 232, 249, 0.36), rgba(6, 16, 34, 0.96));
+	--cube-side-r-sky: linear-gradient(to left, rgba(56, 189, 248, 0.45), rgba(7, 20, 42, 0.96));
+	--cube-side-b-sky: linear-gradient(to top, rgba(56, 189, 248, 0.36), rgba(6, 16, 34, 0.96));
+	--cube-side-r-blue: linear-gradient(to left, rgba(59, 130, 246, 0.48), rgba(8, 19, 44, 0.96));
+	--cube-side-b-blue: linear-gradient(to top, rgba(59, 130, 246, 0.38), rgba(6, 15, 34, 0.96));
+}
+
+body {
+	background-color: #e6eef8;
+	color: #0f172a;
+	transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+	background-color: #050811;
+	color: #f1f5f9;
+}
+
+.bg-cyber-grid {
+	background-image:
+		linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+	background-size: 48px 48px;
+}
+
+.preserve-3d {
+	transform-style: preserve-3d;
+}
+
+@keyframes cubeFloat {
+	0%,
+	100% {
+		transform: translateZ(var(--z-base, 0px));
+	}
+	50% {
+		transform: translateZ(var(--z-peak, 18px));
+	}
+}
+
+.cube-float {
+	animation: cubeFloat var(--float-duration, 6s) ease-in-out infinite;
+	will-change: transform;
+}
+
+@keyframes cyberPulse {
+	0%,
+	100% {
+		opacity: 0.72;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+.cyber-pulse {
+	animation: cyberPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes lightSweep {
+	0% {
+		transform: translateX(-35%) skewX(-18deg);
+		opacity: 0.25;
+	}
+	50% {
+		opacity: 0.55;
+	}
+	100% {
+		transform: translateX(135%) skewX(-18deg);
+		opacity: 0.25;
+	}
+}
+
+.cyber-light-sweep {
+	animation: lightSweep 9s ease-in-out infinite;
+}
+
+@keyframes titleGradient {
+	0%,
+	100% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+}
+
+.animate-title-gradient {
+	background-size: 200% auto;
+	animation: titleGradient 6s ease-in-out infinite;
+}

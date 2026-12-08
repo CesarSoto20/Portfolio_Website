@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 	metadataBase: new URL(siteUrl),
 	title: 'Cesar Soto - Software Developer',
 	description:
-		'Welcome to my portfolio! I am a passionate software developer with a focus on clean, minimal, and effective solutions. I believe in the power of simplicity and thoughtful design to create impactful digital experiences.',
+		'Software Engineering student at Western Governors University with a strong interest in backend development and cloud computing. Passionate about building reliable, scalable, and innovative technology solutions that solve real-world problems.',
 	keywords: [
 		'Software Developer',
 		'Clean Code',
@@ -44,7 +44,8 @@ export const metadata: Metadata = {
 	creator: 'Cesar Soto',
 	openGraph: {
 		title: 'Cesar Soto - Software Developer Portfolio',
-		description: 'Passionate software developer creating clean, minimal, and effective digital solutions. Explore my work and development philosophy.',
+		description:
+			'Software Engineering student at Western Governors University with a strong interest in backend development and cloud computing.',
 		url: '/',
 		siteName: 'Cesar Soto - Portfolio',
 		locale: 'en_US',
@@ -53,7 +54,8 @@ export const metadata: Metadata = {
 	twitter: {
 		card: 'summary',
 		title: 'Cesar Soto - Software Developer',
-		description: 'Passionate software developer creating clean, minimal, and effective digital solutions. Explore my work and development philosophy.',
+		description:
+			'Software Engineering student at Western Governors University with a strong interest in backend development and cloud computing.',
 	},
 	robots: {
 		index: true,
@@ -74,7 +76,14 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
+		<html lang="en" className="scroll-smooth dark" suppressHydrationWarning>
+			<head>
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `(function(){try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.remove('dark');}}catch(e){}})();`,
+					}}
+				/>
+			</head>
 			<body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
 				{children}
 			</body>
