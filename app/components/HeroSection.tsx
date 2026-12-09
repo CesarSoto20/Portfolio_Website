@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import CyberCubeWall from './CyberCubeWall';
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const profileTags = ['Backend Development', 'Cloud Computing', 'Software Engineering', 'AWS'];
 
 export default function HeroSection() {
@@ -55,7 +56,7 @@ export default function HeroSection() {
 						<div className="p-1 rounded-full bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 dark:from-cyan-400 dark:via-sky-400 dark:to-blue-500 mb-5 shadow-[0_6px_24px_rgba(14,165,233,0.28)] dark:shadow-[0_0_24px_rgba(34,211,238,0.35)]">
 							<div className="relative w-32 h-32 rounded-full overflow-hidden bg-slate-100 dark:bg-[#0d1528]">
 								<Image
-									src="/profile.jpg"
+									src={`${basePath}/profile.jpg`}
 									alt="Cesar Soto"
 									fill
 									sizes="128px"

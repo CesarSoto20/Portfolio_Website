@@ -2,6 +2,8 @@
 
 import { motion } from 'framer-motion';
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 export default function ContactSection() {
 	return (
 		<section
@@ -59,7 +61,7 @@ export default function ContactSection() {
 						<span>Get in Touch</span>
 					</a>
 					<a
-						href="/resume.pdf"
+						href={`${basePath}/resume.pdf`}
 						target="_blank"
 						rel="noopener noreferrer"
 						className="group flex items-center justify-center gap-2 px-6 py-3 bg-[#f2f7fd] text-slate-800 border border-sky-300/70 hover:border-sky-500 hover:bg-sky-100/70 shadow-sm dark:bg-[#0a1020] dark:text-slate-100 dark:border-cyan-500/30 rounded-full dark:hover:border-cyan-400 dark:hover:bg-cyan-500/10 dark:hover:shadow-[0_0_20px_rgba(34,211,238,0.18)] transition-all w-full sm:w-auto"

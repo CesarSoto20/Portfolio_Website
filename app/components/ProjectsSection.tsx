@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 interface Project {
 	id: number;
 	title: string;
@@ -69,7 +71,7 @@ export default function ProjectsSection() {
 						whileHover={{ scale: 1.02 }}
 						className="group relative aspect-video bg-white dark:bg-[#0a1020] rounded-xl overflow-hidden border border-sky-200/80 hover:border-sky-400/70 dark:border-cyan-500/20 dark:hover:border-cyan-400/50 shadow-[0_8px_24px_rgba(15,23,42,0.1)] hover:shadow-[0_12px_32px_rgba(14,165,233,0.18)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)] dark:hover:shadow-[0_0_30px_rgba(34,211,238,0.16)] transition-all duration-300"
 					>
-						<Image src={project.image} alt={project.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
+						<Image src={`${basePath}${project.image}`} alt={project.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
 						<div className="absolute inset-0 bg-gradient-to-b from-slate-900/15 via-slate-900/55 to-slate-950/90 dark:from-[#050811]/20 dark:via-[#050811]/60 dark:to-[#050811]/95 group-hover:to-slate-950 dark:group-hover:to-[#050811] transition-colors duration-300" />
 						<div className="absolute inset-0 p-6 flex flex-col justify-end">
 							<h3 className="text-xl font-bold mb-2 text-white">{project.title}</h3>
